@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precision Auto Care | Premium Garage Services</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            position: relative;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.7)), 
+                        url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6c601d7c-9ed6-4133-8149-2f34c9a101b9.png') center/cover no-repeat;
+            color: white;
+            padding: 120px 0;
+            position: relative;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, #f8f9fa);
+        }
+        
+        .service-card {
+            transition: var(--transition);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .service-img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+        
+        .price-tag {
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .service-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+        
+        .feature-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            height: 100%;
+            transition: var(--transition);
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--secondary);
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(to bottom, #f8f9fa, var(--dark));
+        }
+        
+        .service-tabs .nav-link {
+            padding: 12px 20px;
+            font-weight: 500;
+            border: none;
+            color: var(--dark);
+            background-color: transparent;
+        }
+        
+        .service-tabs .nav-link.active {
+            color: var(--secondary);
+            background-color: transparent;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--accent);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--secondary);
+        }
+        
+        .contact-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+        
+        .promo-banner {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            color: white;
+            padding: 25px 0;
+            margin: 50px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+        }
+        
+        .team-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .team-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            border: 3px solid var(--accent);
+        }
+        
+        .stats-box {
+            text-align: center;
+            padding: 30px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        .service-category {
+            margin-bottom: 30px;
+        }
+        
+        .category-title {
+            border-left: 4px solid var(--secondary);
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .map-container {
+            height: 350px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fas fa-car-alt me-2 text-danger"></i>
+                <span class="fw-bold">Fundigari Academy </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown ms-2">
+                        <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="languageDropdown" data-bs-toggle="dropdown">
+                            <i class="fas fa-language me-1"></i>English
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item language-switch" href="#" data-lang="en">English</a></li>
+                            <li><a class="dropdown-item language-switch" href="#" data-lang="sw">Swahili</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home" data-translate="home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services" data-translate="services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about" data-translate="about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact" data-translate="contact">Contact</a>
+                    </li>
+                  
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container text-center position-relative">
+            <h1 class="display-3 fw-bold mb-4 text-uppercase" data-translate="hero_title">Fundigari Academy</h1>
+            <p class="lead fs-4 mb-5" data-translate="hero_subtitle">For vehicle technician training , Fleet management and Consultation</p>
+            <div class="d-flex gap-3 justify-content-center">
+                <a href="#services" class="btn btn-danger btn-lg px-4" data-translate="our_services">Our Services</a>
+                <a href="#contact" class="btn btn-outline-light btn-lg px-4" data-translate="contact_us">Contact Us</a>
+            </div>
+            <div class="mt-5">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d3ac0ade-094c-42fc-8979-6afa9833708a.png" alt="Our team of certified ASE technicians ready to service your vehicle" class="img-fluid rounded">
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="stats-box">
+                        <div class="stats-number">25+</div>
+                        <p class="mb-0 fw-bold">Years Experience</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-box">
+                        <div class="stats-number">75,000+</div>
+                        <p class="mb-0 fw-bold">Vehicles Serviced</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-box">
+                        <div class="stats-number">50+</div>
+                        <p class="mb-0 fw-bold">Services Offered</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-box">
+                        <div class="stats-number">100%</div>
+                        <p class="mb-0 fw-bold">Satisfaction Guarantee</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Categories -->
+    <section id="services" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold section-title d-inline-block"></h2>
+                <p class="text-muted"></p>
+            </div>
+            
+            <ul class="nav nav-tabs nav-justified mb-4 service-tabs" id="serviceTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="maintenance-tab" data-bs-toggle="tab" data-bs-target="#maintenance" type="button">Auto Care</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="repairs-tab" data-bs-toggle="tab" data-bs-target="#repairs" type="button">Repairs</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="performance-tab" data-bs-toggle="tab" data-bs-target="#performance" type="button">Electrical Faults</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="specialized-tab" data-bs-toggle="tab" data-bs-target="#specialized" type="button">Latest News</button>
+                </li>
+            </ul>
+            
+            <div class="tab-content" id="serviceTabsContent">
+                <!-- Maintenance Services Tab -->
+                <div class="tab-pane fade show active" id="maintenance" role="tabpanel">
+                    <div class="row g-4">
+                        <!-- Maintenance Category -->
+                        <div class="col-12">
+                            <div class="service-category">
+                                <h3 class="category-title">Preventive Maintenance Services</h3>
+                                <div class="row g-4">
+                                    <!-- Oil Change -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img position-relative">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/99d11405-4b53-4c53-9380-aaa5f69dd1c7.png" alt="Technician performing full synthetic oil change with premium filter">
+                                                <span class="service-badge">Most Popular</span>
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Premium Oil Change</h5>
+                                                <p class="card-text">Full synthetic oil change with OEM filter replacement</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Tire Rotation -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e77371dd-f9ec-463e-9a98-9b375ee9e92c.png" alt="Technician rotating tires on vehicle lift">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Tire Rotation & Balance</h5>
+                                                <p class="card-text">Precision wheel balancing with road force measurement</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Brake Inspection -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0d3426be-efed-4cfe-9532-759c510c797d.png" alt="Technician measuring brake pad thickness">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Brake Inspection</h5>
+                                                <p class="card-text">Complete brake system evaluation with digital measurements</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Coolant Flush -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d76060cb-22a5-4c28-8890-109b9b619f1b.png" alt="Mechanic performing radiator flush">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Coolant System Flush</h5>
+                                                <p class="card-text">Complete cooling system maintenance with factory coolant</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Transmission Service -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1ca1ff97-1982-45b8-96d4-02eba12995cf.png" alt="Technician servicing automatic transmission">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Transmission Fluid Service</h5>
+                                                <p class="card-text">Complete transmission fluid exchange with filter replacement</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Battery Check -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d0b0eb7a-8974-4a75-acb3-99e1f66d733f.png" alt="Technician testing car battery with digital meter">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Battery Health Check</h5>
+                                                <p class="card-text">Comprehensive battery testing and charging system analysis</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Cabin Filter -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/51ada9ac-9efd-4a6d-ac09-2b26c29f6c55.png" alt="Technician replacing cabin air filter">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Cabin Air Filter Replacement</h5>
+                                                <p class="card-text">Installation of premium HEPA cabin air filter</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Fuel System -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4ebf31bd-25cc-476c-959a-52fe0831772e.png" alt="Mechanic performing fuel system cleaning">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Fuel System Cleaning</h5>
+                                                <p class="card-text">Complete fuel injector cleaning and system decarbonization</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Repairs Services Tab -->
+                <div class="tab-pane fade" id="repairs" role="tabpanel">
+                    <div class="row g-4">
+                        <!-- Brake Repairs Category -->
+                        <div class="col-12">
+                            <div class="service-category">
+                                <h3 class="category-title">Brake System Repairs</h3>
+                                <div class="row g-4">
+                                    <!-- Brake Pad Replacement -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3f965d30-792b-4dd7-87c3-a6c2fbc64ba2.png" alt="Technician installing new brake pads">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Brake Pad Replacement</h5>
+                                                <p class="card-text">Premium ceramic brake pads with hardware</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Rotor Replacement -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4f96095f-4c02-4674-9277-653f69c1b13d.png" alt="Technician installing new brake rotors">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Brake Rotor Replacement</h5>
+                                                <p class="card-text">Premium coated rotors for maximum durability</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Brake Fluid -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/63a3d56a-77e2-485e-a0bd-9575e0024cdb.png" alt="Technician bleeding brake system">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Brake Fluid Flush</h5>
+                                                <p class="card-text">Complete brake fluid replacement with DOT4 fluid</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Caliper Replacement -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/544b8acf-1c82-4503-9f69-6ddac1597a20.png" alt="Technician replacing brake caliper">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Brake Caliper Service</h5>
+                                                <p class="card-text">Caliper repair or replacement with OEM parts</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Engine Repairs Category -->
+                        <div class="col-12">
+                            <div class="service-category">
+                                <h3 class="category-title">Engine & Transmission Repairs</h3>
+                                <div class="row g-4">
+                                    <!-- Timing Belt -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c4956746-f021-4851-9161-983686877b85.png" alt="Technician replacing timing belt">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Timing Belt Replacement</h5>
+                                                <p class="card-text">Complete timing belt service with water pump</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Engine Diagnostics -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c99eee44-c927-4f3d-9467-ed436b6dea61.png" alt="Mechanic performing engine diagnostics">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Engine Diagnostic</h5>
+                                                <p class="card-text">Advanced computer scan and manual inspection</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Transmission Repair -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c20fe7ac-85f3-4614-99e8-e866171ff0d2.png" alt="Technician working on transmission">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Transmission Repair</h5>
+                                                <p class="card-text">Complete transmission rebuild with warranty</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Head Gasket -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e6734586-0205-4c68-8511-061f0bebbd1d.png" alt="Technician repairing engine head gasket">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Head Gasket Replacement</h5>
+                                                <p class="card-text">Complete head gasket service with machining</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Performance Services Tab -->
+                <div class="tab-pane fade" id="performance" role="tabpanel">
+                    <div class="row g-4">
+                        <!-- Performance Upgrades Category -->
+                        <div class="col-12">
+                            <div class="service-category">
+                                <h3 class="category-title">Performance Upgrades</h3>
+                                <div class="row g-4">
+                                    <!-- Tune Up -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a7b80052-a43e-4258-b424-c45bb60ed48c.png" alt="Technician programming ECU performance tune">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Performance ECU Tune</h5>
+                                                <p class="card-text">Custom dyno-tuned performance programming</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Exhaust System -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/980d76e7-3122-4c47-a239-0dd0ea5f96cd.png" alt="Technician installing performance exhaust system">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Performance Exhaust</h5>
+                                                <p class="card-text">High-flow cat-back exhaust system installation</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Suspension Upgrade -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f47a81a3-2295-4a52-85f7-82e1fa05c374.png" alt="Performance suspension components being installed">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Suspension Upgrade</h5>
+                                                <p class="card-text">Performance coilover or lowering spring installation</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Turbo Install -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f9fc3806-2cc1-4d74-8321-0e1763e194e6.png" alt="Technician installing turbocharger">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Turbocharger Installation</h5>
+                                                <p class="card-text">Complete turbo system installation with tuning</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Specialized Services Tab -->
+                <div class="tab-pane fade" id="specialized" role="tabpanel">
+                    <div class="row g-4">
+                        <!-- Electrical Services Category -->
+                        <div class="col-12">
+                            <div class="service-category">
+                                <h3 class="category-title">Electrical Services</h3>
+                                <div class="row g-4">
+                                    <!-- Alternator Replacement -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6530553e-1932-4a8b-9ea9-db07fbc47d61.png" alt="Technician replacing vehicle alternator">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Alternator Replacement</h5>
+                                                <p class="card-text">OEM alternator installation with testing</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Starter Replacement -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9a31933a-a6cc-44e8-b26b-4cf5cb2c8ba1.png" alt="Technician replacing vehicle starter motor">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Starter Replacement</h5>
+                                                <p class="card-text">Complete starter motor installation</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Wiring Repair -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e0585435-7f2c-45a4-9246-bb46614a0377.png" alt="Technician repairing vehicle wiring harness">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Wiring Repair</h5>
+                                                <p class="card-text">Complete electrical system diagnosis and repair</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- ECU Repair -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5a4b602e-496b-42c8-b701-82da1d5283e2.png" alt="Technician reprogramming vehicle ECU">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">ECU Programming</h5>
+                                                <p class="card-text">ECU diagnostics, repair or reprogramming</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Fleet Services Category -->
+                        <div class="col-12">
+                            <div class="service-category">
+                                <h3 class="category-title">Fleet & Commercial Services</h3>
+                                <div class="row g-4">
+                                    <!-- Fleet Maintenance -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0baed8d3-2e00-40cd-a1e3-30d2023a9b62.png" alt="Line of fleet vehicles being serviced">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Fleet Maintenance</h5>
+                                                <p class="card-text">Customized maintenance programs for fleets</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- DOT Inspection -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cec5b386-75dd-42bc-835c-2cbab125caa1.png" alt="Technician performing DOT inspection on truck">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">DOT Inspections</h5>
+                                                <p class="card-text">Complete DOT safety inspections</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Commercial Towing -->
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <div class="service-card card h-100">
+                                            <div class="service-img">
+                                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/388699b0-deb4-4d1c-991d-507ec99b37af.png" alt="Heavy duty tow truck with commercial vehicle">
+                                            </div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">Commercial Towing</h5>
+                                                <p class="card-text">Heavy duty towing for commercial vehicles</p>
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <span class="price-tag"></span>
+                                                    <a href="#contact" class="btn btn-sm btn-outline-primary">Book</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <section class="promo-banner">
+        <div class="container text-center">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h3 class="mb-3 mb-md-0">Fundigari Consultation: Schedule Your Session Today and Save 15%</h3>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-white">
+        <div class="container">
+            <div class="row">
+                <div class="mx-auto">
+                    <div class="pe-lg-5">
+                        <h2 class="fw-bold section-title d-inline-block">ABOUT FUNDIGARI ACADEMY </h2>
+                        <p class="lead mb-4"> Fundigari Academy is a pioneering automotive training and consultancy institution founded by Enock Katondo, a seasoned professional with over 15 years of hands-on experience as a vehicle mechanic and 8 years as an automotive electrical design and test engineer. 
+                        </p>
+                        <p>Driven by this vision, Fundigari Academy was established as a platform to share practical knowledge with aspiring and existing vehicle technicians. The academy provides structured, in-depth training through both face-to-face seminars and online learning platforms, ensuring flexibility and accessibility for learners from different regions and backgrounds. 
+
+                        </p>
+                        <p></p>
+                        <div class="row mt-4 g-4">
+                            <div class="col-6">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                </div>
+            </div>
+
+            <!-- Team Section -->
+            <div class="mt-5">
+                <h2 class="fw-bold section-title d-inline-block">Meet Our Team</h2>
+                <div class="row g-4 mt-3">
+                    <div class="col-md-4">
+                        <div class="team-card">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8e985c27-4b19-4fc5-b01a-e73fe5672f0d.png" alt="John Carlson, Founder and Master Technician" class="team-img">
+                            <h4>John Carlson</h4>
+                            <p class="text-muted">Founder & Master Technician</p>
+                            <p>25+ years experience specializing in engine diagnostics and repair</p>
+                            <div class="social-icons">
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="team-card">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0dfaf011-5ce2-47c1-92c7-736bac13ec64.png" alt="Sarah Lewis, Service Manager" class="team-img">
+                            <h4>Sarah Lewis</h4>
+                            <p class="text-muted">Service Manager</p>
+                            <p>Oversees all operations and ensures customer satisfaction</p>
+                            <div class="social-icons">
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="team-card">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/681f5dd1-08e4-4755-9d59-60bd7b8c8868.png" alt="Mike Thompson, Lead Technician" class="team-img">
+                            <h4>Mike Thompson</h4>
+                            <p class="text-muted">Lead Technician</p>
+                            <p>Specializes in transmission rebuilds and performance upgrades</p>
+                            <div class="social-icons">
+                                <a href="#"><i class="fab fa-facebook"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testimonials -->
+            <div class="text-center mt-5">
+                <h2 class="fw-bold section-title d-inline-block">Customer Testimonials</h2>
+                <div class="row mt-4 g-4">
+                    <div class="col-md-4">
+                        <div class="testimonial-card">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1e715b90-0715-4bad-a9ba-c9debdc4c280.png" alt="Jennifer S. happy customer" class="testimonial-img mb-3">
+                            <h5>Jennifer S.</h5>
+                            <p>"They diagnosed my car's issue accurately and had it fixed same day. Honest pricing and great service!"</p>
+                            <div class="text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="testimonial-card">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0b72091b-d931-4e87-99ff-b58ac9a0e1ab.png" alt="Robert T. satisfied customer" class="testimonial-img mb-3">
+                            <h5>Robert T.</h5>
+                            <p>"I've been taking all my vehicles here for 10 years. Never had a bad experience - highly recommend!"</p>
+                            <div class="text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="testimonial-card">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9e02da08-a14b-4a39-aa31-2950fc8d5f08.png" alt="Maria G. pleased customer" class="testimonial-img mb-3">
+                            <h5>Maria G.</h5>
+                            <p>"The team explained everything clearly and offered options at different price points. Very professional."</p>
+                            <div class="text-warning">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="mx-auto">
+                    <div class="pe-lg-5">
+                        <h2 class="fw-bold section-title d-inline-block">Contact Us</h2>
+                        <p class="lead mb-4">Ready to schedule your service? We're here to help!</p>
+                        
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-6">
+                                <div class="contact-card">
+                                    <div class="text-center mb-3">
+                                        <i class="fas fa-map-marker-alt contact-icon"></i>
+                                    </div>
+                                    <h4 class="text-center">Our Location</h4>
+                                    <p class="text-center"><br>Fully Online</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="contact-card">
+                                    <div class="text-center mb-3">
+                                        <i class="fas fa-phone-alt contact-icon"></i>
+                                    </div>
+                                    <h4 class="text-center">Call Us</h4>
+                                    <p class="text-center"><br>Appointments: +44 7497 799285</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="contact-card">
+                                    <div class="text-center mb-3">
+                                        <i class="fas fa-envelope contact-icon"></i>
+                                    </div>
+                                    <h4 class="text-center">Email Us</h4>
+                                    <p class="text-center"><br>fundigariacademy@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="contact-card">
+                                    <div class="text-center mb-3">
+                                        <i class="fas fa-clock contact-icon"></i>
+                                    </div>
+                                    <h4 class="text-center ">Hours</h4>
+                                    <p class="text-center">Mon-Fri: 7:30am - 6pm<br>Sat: 8am - 4pm<br>Sun: Closed</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        
+                    </div>
+                </div>
+                
+                
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <h5>Fundigari Academy</h5>
+                    <p>Your trusted one-stop shop for academic automotive repair and maintenance tips and services .</p>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-white">Home</a></li>
+                        <li><a href="#services" class="text-white">Services</a></li>
+                        <li><a href="#about" class="text-white">About Us</a></li>
+                        <li><a href="#blog" class="text-white">Blog</a></li>
+                        <li><a href="#contact" class="text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <h5>Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Preventive Maintenance</a></li>
+                        <li><a href="#" class="text-white">Brake Service</a></li>
+                        <li><a href="#" class="text-white">Engine Repairs</a></li>
+                        <li><a href="#" class="text-white">Performance Upgrades</a></li>
+                        <li><a href="#" class="text-white">Fleet Services</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    
+                </div>
+            </div>
+            <div class="copyright text-center mt-4">
+                <p class="mb-0">&copy; 2025 Fundigari Academy. All Rights Reserved.</p>
+                <div class="mt-2">
+                    <a href="#" class="text-white me-2">Privacy Policy</a>
+                    <a href="#" class="text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Language dictionary
+        const translations = {
+            en: {
+                language: "English",
+                home: "Home",
+                services: "Services",
+                about: "About",
+                contact: "Contact",
+                book_service: "Book Service",
+                hero_title: "Your Complete Auto Care Solution",
+                hero_subtitle: "Premium automotive services tailored to your vehicle's needs",
+                our_services: "Our Services",
+                contact_us: "Contact Us",
+                services_title: "Our Complete Service Menu",
+                services_subtitle: "Expert automotive care tailored to your vehicle's specific needs"
+            },
+            sw: {
+                language: "Kiswahili",  
+                home: "Nyumbani",
+                services: "Huduma",
+                about: "Kuhusu",
+                contact: "Mawasiliano",
+                book_service: "Hifadhi Huduma",
+                hero_title: "Suluhisho Lako Kamili la Huduma ya Magari",
+                hero_subtitle: "Huduma bora ya magari iliyoboreshwa kwa mahitaji ya gari lako",
+                our_services: "Huduma Zetu",
+                contact_us: "Wasiliana Nasi",
+                services_title: "Menyo Yetu Kamili ya Huduma",
+                services_subtitle: "Utunzaji wa magari wa wataalam unaolingana na mahitaji ya gari yako"
+            }
+        };
+
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        });
+
+        // Service slot selection
+        document.querySelectorAll('.slot-time').forEach(item => {
+            item.addEventListener('click', event => {
+                document.querySelectorAll('.slot-time').forEach(el => el.classList.remove('active'));
+                event.currentTarget.classList.add('active');
+            });
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your appointment request! We will contact you shortly to confirm.');
+            this.reset();
+        });
+
+        // Language switcher
+        $(document).ready(function() {
+            $('.language-switch').click(function(e) {
+                e.preventDefault();
+                const lang = $(this).data('lang');
+                localStorage.setItem('preferredLang', lang);
+                location.reload();
+            });
+
+            const preferredLang = localStorage.getItem('preferredLang') || 'en';
+            $('.language-switch[data-lang="' + preferredLang + '"]').closest('li').addClass('active');
+            $('#languageDropdown').text(translations[preferredLang].language);
+            
+            // Update all translatable elements
+            Object.keys(translations[preferredLang]).forEach(key => {
+                $(`[data-translate="${key}"]`).text(translations[preferredLang][key]);
+            });
+        });
+    </script>
+</body>
+</html>
